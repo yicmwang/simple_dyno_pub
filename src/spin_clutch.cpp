@@ -45,11 +45,24 @@ int main(){
   std::cout << "[CLUTCH] " << BOLDBLUE << "MAIN LOOP" << STDTEXT << std::endl;
   // Begin CANdle update loop in the background
   candle->begin();
+
+  mab::Md80 &motor = candle->md80s[0];
+  // std::cout << "[CLUTCH] HOMING" << STDTEXT << std::endl;
+
+  // for(int i = 0; i < 1000 && RUN; i++){
+  //   motor.setImpedanceControllerParams(0, 0);
+  //   motor.setTargetTorque(0.5);
+  //   lt.wait(1e9);
+  // }
+  // std::cout << "[CLUTCH] HOMED" << STDTEXT << std::endl;
+
+  lt.wait(5e10);
+  candle->controlMd80SetEncoderZero(motor.getId());
+
   // loop for 10 seconds
   while (RUN) {
     checkMotorConnections(candle);
     // Grab a ref to motor
-    auto &motor = candle->md80s[0];
     motor.setImpedanceControllerParams(40, 4);
     curr_time = rtcNsSinceEpoch();
     time_elapsed = curr_time - start_time;
@@ -75,7 +88,7 @@ int main(){
 
   digitalWrite(17, LOW);
 
-  auto &motor = candle->md80s[0];
+  // auto &motor = candle->md80s[0];
   motor.setTargetVelocity(0);
   motor.setTargetTorque(0);
   lt.wait(1e9);
